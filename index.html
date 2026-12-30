@@ -1,0 +1,1193 @@
+<div id="cga-converter">
+  <style>
+    #cga-converter {
+      --blue: #0755d9;
+      --blue-dark: #07377f;
+      --green: #08a83c;
+      --ink: #102653;
+      --muted: #64748b;
+      font-family: Arial, Helvetica, sans-serif;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      color: var(--ink);
+      box-sizing: border-box;
+    }
+
+    #cga-converter *,
+    #cga-converter *::before,
+    #cga-converter *::after {
+      box-sizing: border-box;
+    }
+
+    #cga-converter .cga-hero {
+      background: linear-gradient(120deg,#0877ed,#073b91 65%,#0756bb);
+      color: white;
+      padding: 28px 16px;
+      border-radius: 16px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    #cga-converter .cga-brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #bde6ff;
+      margin-bottom: 8px;
+    }
+
+    #cga-converter .cga-hero h2 {
+      font-size: clamp(23px,4vw,37px);
+      margin: 0 0 10px;
+      color: white;
+      line-height: 1.2;
+    }
+
+    #cga-converter .cga-hero p {
+      margin: 0;
+      font-size: 15px;
+      color: #e4f1ff;
+      line-height: 1.6;
+    }
+
+    #cga-converter .cga-grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    #cga-converter .cga-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #d5e5ff;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 5px 20px rgba(22,65,130,.09);
+    }
+
+    #cga-converter .cga-card-head {
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: white;
+    }
+
+    #cga-converter .jpg-head {
+      background: linear-gradient(120deg,#0868e8,#063e9b);
+    }
+
+    #cga-converter .pdf-head {
+      background: linear-gradient(120deg,#079c40,#08752e);
+    }
+
+    #cga-converter .cga-head-icon {
+      font-size: 35px;
+      flex-shrink: 0;
+    }
+
+    #cga-converter .cga-card-head h3 {
+      color: white;
+      font-size: clamp(19px,2.5vw,26px);
+      margin: 0 0 5px;
+    }
+
+    #cga-converter .cga-card-head p {
+      margin: 0;
+      color: #e9f5ff;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    #cga-converter .cga-card-body {
+      padding: 17px;
+    }
+
+    #cga-converter .cga-drop {
+      border: 2px dashed #9fc6ff;
+      border-radius: 12px;
+      background: #f7faff;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 17px 10px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    #cga-converter .cga-drop:hover,
+    #cga-converter .cga-drop.dragover {
+      background: #eaf3ff;
+      border-color: var(--blue);
+    }
+
+    #cga-converter .pdf-drop {
+      border-color: #91d9aa;
+    }
+
+    #cga-converter .pdf-drop:hover,
+    #cga-converter .pdf-drop.dragover {
+      background: #edfff2;
+      border-color: var(--green);
+    }
+
+    #cga-converter .cga-upload-icon {
+      font-size: 35px;
+      margin-bottom: 7px;
+    }
+
+    #cga-converter .cga-drop strong {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    #cga-converter .cga-drop small {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    #cga-converter .cga-file-btn {
+      display: inline-block;
+      background: var(--blue);
+      color: white;
+      border: 0;
+      border-radius: 30px;
+      padding: 11px 25px;
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #cga-converter .pdf-file-btn {
+      background: var(--green);
+    }
+
+    #cga-converter input[type=file] {
+      display: none;
+    }
+
+    #cga-converter .cga-options {
+      background: #edf4ff;
+      padding: 14px;
+      border-radius: 11px;
+      margin-top: 13px;
+    }
+
+    #cga-converter .pdf-options {
+      background: #effaf2;
+    }
+
+    #cga-converter .cga-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 13px;
+      flex-wrap: wrap;
+    }
+
+    #cga-converter .cga-field:last-child {
+      margin-bottom: 0;
+    }
+
+    #cga-converter .cga-field label {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    #cga-converter select {
+      max-width: 100%;
+      min-width: 110px;
+      padding: 9px;
+      border: 1px solid #cbd9ef;
+      background: white;
+      border-radius: 7px;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    #cga-converter input[type=range] {
+      width: 48%;
+      min-width: 75px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    #cga-converter .pdf-options input[type=range] {
+      accent-color: var(--green);
+    }
+
+    #cga-converter .cga-radio {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    #cga-converter .cga-radio label {
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    #cga-converter input[type=radio] {
+      accent-color: var(--blue);
+    }
+
+    #cga-converter .cga-action {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      color: white;
+      background: linear-gradient(120deg,#0874ed,#0647c4);
+      padding: 14px 12px;
+      font-size: 17px;
+      font-weight: 700;
+      margin-top: 14px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    #cga-converter .cga-action:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    #cga-converter .green-action {
+      background: linear-gradient(120deg,#0ab64b,#078333);
+    }
+
+    #cga-converter button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #cga-converter .cga-list {
+      margin-top: 14px;
+      display: grid;
+      gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    #cga-converter .cga-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px;
+      border: 1px solid #e1e9f4;
+      border-radius: 8px;
+      background: white;
+      min-width: 0;
+    }
+
+    #cga-converter .cga-item img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 6px;
+      flex-shrink: 0;
+      background: #eee;
+    }
+
+    #cga-converter .cga-item-info {
+      flex: 1;
+      min-width: 0;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    #cga-converter .cga-item-info strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    #cga-converter .cga-item-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    #cga-converter .cga-item button {
+      border: 0;
+      border-radius: 5px;
+      background: #eaf1fc;
+      color: #174a91;
+      padding: 5px 7px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    #cga-converter .cga-item button.remove {
+      background: #ffecec;
+      color: #d32323;
+    }
+
+    #cga-converter .cga-status {
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 12px;
+      color: #24518a;
+      overflow-wrap: anywhere;
+    }
+
+    #cga-converter .cga-progress {
+      height: 7px;
+      border-radius: 20px;
+      background: #e5eaf2;
+      margin-top: 10px;
+      overflow: hidden;
+      display: none;
+    }
+
+    #cga-converter .cga-progress-bar {
+      height: 100%;
+      width: 0;
+      background: var(--blue);
+      transition: width .15s;
+    }
+
+    #cga-converter .cga-results {
+      margin-top: 13px;
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 9px;
+    }
+
+    #cga-converter .cga-result {
+      border: 1px solid #e0e9f2;
+      padding: 7px;
+      border-radius: 8px;
+      min-width: 0;
+    }
+
+    #cga-converter .cga-result img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: contain;
+      background: #f3f5f9;
+      border-radius: 5px;
+    }
+
+    #cga-converter .cga-result p {
+      font-size: 11px;
+      overflow-wrap: anywhere;
+      margin: 6px 0;
+    }
+
+    #cga-converter .cga-result a {
+      display: block;
+      text-align: center;
+      background: #e7f0ff;
+      color: #0755bd;
+      padding: 7px 4px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    #cga-converter .cga-download-all {
+      display: none;
+      width: 100%;
+      border: 0;
+      background: #087c39;
+      color: white;
+      border-radius: 8px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+
+    #cga-converter .cga-features {
+      display: grid;
+      grid-template-columns: repeat(4,minmax(0,1fr));
+      gap: 10px;
+      margin-top: 22px;
+      background: #f0f5ff;
+      border-radius: 13px;
+      padding: 17px 10px;
+    }
+
+    #cga-converter .cga-feature {
+      text-align: center;
+      padding: 5px;
+      min-width: 0;
+    }
+
+    #cga-converter .cga-feature b {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    #cga-converter .cga-feature span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    #cga-converter .cga-note {
+      text-align: center;
+      color: #718096;
+      font-size: 11px;
+      line-height: 1.6;
+      margin: 14px 0 0;
+    }
+
+    @media(max-width:760px) {
+      #cga-converter .cga-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      #cga-converter .cga-hero {
+        padding: 22px 12px;
+      }
+
+      #cga-converter .cga-card-body {
+        padding: 12px;
+      }
+
+      #cga-converter .cga-features {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+    }
+
+    @media(max-width:380px) {
+      #cga-converter .cga-field {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      #cga-converter .cga-field select {
+        width: 100%;
+      }
+
+      #cga-converter .cga-radio {
+        gap: 9px;
+      }
+
+      #cga-converter input[type=range] {
+        width: 65%;
+      }
+    }
+  </style>
+
+  <!-- HERO -->
+  <section class="cga-hero">
+    <div class="cga-brand">CGA | CREATIVE GRAPHIC ACADEMY</div>
+    <h2>Image & PDF Converter Tools</h2>
+    <p>Convert your images and PDF files quickly and easily.</p>
+  </section>
+
+  <div class="cga-grid">
+
+    <!-- JPG TO PDF -->
+    <section class="cga-card">
+      <div class="cga-card-head jpg-head">
+        <div class="cga-head-icon">🖼️ ➜ 📄</div>
+        <div>
+          <h3>JPG to PDF</h3>
+          <p>Convert multiple images into one PDF file.</p>
+        </div>
+      </div>
+
+      <div class="cga-card-body">
+        <label class="cga-drop" id="cga-img-drop">
+          <div class="cga-upload-icon">☁️</div>
+          <strong>Drag & Drop Your Images Here</strong>
+          <span>or click to browse files</span>
+          <span class="cga-file-btn">Choose Images</span>
+          <small>JPG, JPEG, PNG | Multiple files supported</small>
+          <input type="file" id="cga-img-input"
+            accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple>
+        </label>
+
+        <div class="cga-list" id="cga-img-list"></div>
+
+        <div class="cga-options">
+          <div class="cga-field">
+            <label for="cga-page-size">Page Size</label>
+            <select id="cga-page-size">
+              <option value="a4">A4</option>
+              <option value="a3">A3</option>
+              <option value="letter">Letter</option>
+              <option value="original">Original Image Size</option>
+            </select>
+          </div>
+
+          <div class="cga-field">
+            <label>Orientation</label>
+            <div class="cga-radio">
+              <label><input type="radio" name="cga-orientation" value="portrait" checked> Portrait</label>
+              <label><input type="radio" name="cga-orientation" value="landscape"> Landscape</label>
+            </div>
+          </div>
+
+          <div class="cga-field">
+            <label for="cga-jpg-quality">Image Quality</label>
+            <input type="range" id="cga-jpg-quality"
+              min="40" max="100" value="90">
+            <span id="cga-jpg-quality-value">90%</span>
+          </div>
+        </div>
+
+        <button type="button" class="cga-action" id="cga-make-pdf">
+          ⇩ Convert to PDF
+        </button>
+
+        <div class="cga-status" id="cga-img-status" aria-live="polite"></div>
+        <div class="cga-progress" id="cga-img-progress">
+          <div class="cga-progress-bar" id="cga-img-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PDF TO JPG -->
+    <section class="cga-card">
+      <div class="cga-card-head pdf-head">
+        <div class="cga-head-icon">📄 ➜ 🖼️</div>
+        <div>
+          <h3>PDF to JPG</h3>
+          <p>Convert PDF pages into high-quality images.</p>
+        </div>
+      </div>
+
+      <div class="cga-card-body">
+        <label class="cga-drop pdf-drop" id="cga-pdf-drop">
+          <div class="cga-upload-icon">📄</div>
+          <strong>Drag & Drop Your PDF File Here</strong>
+          <span>or click to browse files</span>
+          <span class="cga-file-btn pdf-file-btn">Choose PDF File</span>
+          <small>PDF format | One PDF at a time</small>
+          <input type="file" id="cga-pdf-input" accept="application/pdf,.pdf">
+        </label>
+
+        <div class="cga-list" id="cga-pdf-list"></div>
+
+        <div class="cga-options pdf-options">
+          <div class="cga-field">
+            <label for="cga-pdf-quality">Image Quality</label>
+            <input type="range" id="cga-pdf-quality"
+              min="50" max="100" value="90">
+            <span id="cga-pdf-quality-value">90%</span>
+          </div>
+
+          <div class="cga-field">
+            <label for="cga-output-format">Output Format</label>
+            <select id="cga-output-format">
+              <option value="jpg">JPG</option>
+              <option value="png">PNG</option>
+            </select>
+          </div>
+
+          <div class="cga-field">
+            <label for="cga-render-scale">Resolution</label>
+            <select id="cga-render-scale">
+              <option value="1">Standard</option>
+              <option value="1.5" selected>High Quality</option>
+              <option value="2">Very High Quality</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="cga-action green-action" id="cga-make-jpg">
+          ⇩ Convert to JPG
+        </button>
+
+        <div class="cga-status" id="cga-pdf-status" aria-live="polite"></div>
+        <div class="cga-progress" id="cga-pdf-progress">
+          <div class="cga-progress-bar" id="cga-pdf-bar"></div>
+        </div>
+
+        <div class="cga-results" id="cga-pdf-results"></div>
+        <button type="button" class="cga-download-all" id="cga-download-all">
+          ↓ Download All Images (ZIP)
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="cga-features">
+    <div class="cga-feature">
+      <b>⚡ Super Fast</b>
+      <span>Quick conversion</span>
+    </div>
+    <div class="cga-feature">
+      <b>✓ 100% Free</b>
+      <span>No hidden charges</span>
+    </div>
+    <div class="cga-feature">
+      <b>💎 High Quality</b>
+      <span>Clear output</span>
+    </div>
+    <div class="cga-feature">
+      <b>🔒 Secure & Private</b>
+      <span>Local processing</span>
+    </div>
+  </div>
+
+  <p class="cga-note">
+    Your files are processed in your browser. They are not uploaded to our server.
+  </p>
+
+</div>
+
+<!-- Required libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<script>
+(function () {
+  "use strict";
+
+  const root = document.getElementById("cga-converter");
+  if (!root || root.dataset.initialized) return;
+  root.dataset.initialized = "true";
+
+  const $ = id => root.querySelector("#" + id);
+
+  if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  }
+
+  let images = [];
+  let selectedPDF = null;
+  let convertedImages = [];
+  let working = false;
+
+  function status(id, message, error) {
+    const el = $(id);
+    el.textContent = message;
+    el.style.color = error ? "#c62828" : "#24518a";
+  }
+
+  function setProgress(prefix, percent) {
+    $(prefix + "-progress").style.display = "block";
+    $(prefix + "-bar").style.width = percent + "%";
+  }
+
+  function clearProgress(prefix) {
+    $(prefix + "-progress").style.display = "none";
+    $(prefix + "-bar").style.width = "0";
+  }
+
+  function formatSize(bytes) {
+    return bytes < 1024 * 1024
+      ? (bytes / 1024).toFixed(1) + " KB"
+      : (bytes / 1024 / 1024).toFixed(2) + " MB";
+  }
+
+  function safeName(name) {
+    return name.replace(/\.[^.]+$/, "")
+      .replace(/[\\/:*?"<>|]/g, "_")
+      .slice(0, 100) || "image";
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+
+  // Image upload and management
+
+  const imageInput = $("cga-img-input");
+  const imageDrop = $("cga-img-drop");
+
+  imageInput.addEventListener("change", e => {
+    addImages(e.target.files);
+    e.target.value = "";
+  });
+
+  imageDrop.addEventListener("dragover", e => {
+    e.preventDefault();
+    imageDrop.classList.add("dragover");
+  });
+
+  imageDrop.addEventListener("dragleave", () => {
+    imageDrop.classList.remove("dragover");
+  });
+
+  imageDrop.addEventListener("drop", e => {
+    e.preventDefault();
+    imageDrop.classList.remove("dragover");
+    addImages(e.dataTransfer.files);
+  });
+
+  function addImages(files) {
+    const selected = Array.from(files || []);
+    let added = 0;
+
+    selected.forEach(file => {
+      if (!/^image\/(jpeg|png)$/.test(file.type)) return;
+
+      if (file.size > 20 * 1024 * 1024) {
+        status("cga-img-status", "File too large: " + file.name, true);
+        return;
+      }
+
+      images.push({
+        file,
+        id: Math.random().toString(36).slice(2)
+      });
+      added++;
+    });
+
+    renderImages();
+
+    if (added) {
+      status("cga-img-status", added + " image(s) added. Total: " + images.length);
+    } else if (!selected.length) {
+      status("cga-img-status", "Please select JPG or PNG images.", true);
+    }
+  }
+
+  function renderImages() {
+    const list = $("cga-img-list");
+    list.innerHTML = "";
+
+    images.forEach((item, index) => {
+      const row = document.createElement("div");
+      row.className = "cga-item";
+
+      const preview = document.createElement("img");
+      const previewURL = URL.createObjectURL(item.file);
+      preview.src = previewURL;
+      preview.onload = () => URL.revokeObjectURL(previewURL);
+
+      const info = document.createElement("div");
+      info.className = "cga-item-info";
+
+      const name = document.createElement("strong");
+      name.textContent = item.file.name;
+
+      const size = document.createElement("span");
+      size.textContent = formatSize(item.file.size);
+
+      info.append(name, size);
+
+      const controls = document.createElement("div");
+      controls.className = "cga-item-controls";
+
+      const up = document.createElement("button");
+      up.type = "button";
+      up.textContent = "↑";
+      up.title = "Move up";
+      up.disabled = index === 0;
+      up.addEventListener("click", () => moveImage(index, -1));
+
+      const down = document.createElement("button");
+      down.type = "button";
+      down.textContent = "↓";
+      down.title = "Move down";
+      down.disabled = index === images.length - 1;
+      down.addEventListener("click", () => moveImage(index, 1));
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "✕";
+      remove.className = "remove";
+      remove.title = "Remove image";
+      remove.addEventListener("click", () => {
+        images.splice(index, 1);
+        renderImages();
+        status("cga-img-status", "Image removed. Total: " + images.length);
+      });
+
+      controls.append(up, down, remove);
+      row.append(preview, info, controls);
+      list.appendChild(row);
+    });
+  }
+
+  function moveImage(index, direction) {
+    const next = index + direction;
+    if (next < 0 || next >= images.length) return;
+    [images[index], images[next]] = [images[next], images[index]];
+    renderImages();
+  }
+
+  // Quality controls
+
+  $("cga-jpg-quality").addEventListener("input", e => {
+    $("cga-jpg-quality-value").textContent = e.target.value + "%";
+  });
+
+  $("cga-pdf-quality").addEventListener("input", e => {
+    $("cga-pdf-quality-value").textContent = e.target.value + "%";
+  });
+
+  // JPG to PDF
+
+  async function imageToJPEG(file, quality) {
+    const url = URL.createObjectURL(file);
+
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0);
+
+      const blob = await new Promise(resolve =>
+        canvas.toBlob(resolve, "image/jpeg", quality)
+      );
+
+      if (!blob) throw new Error("Image processing failed.");
+
+      return new Uint8Array(await blob.arrayBuffer());
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  $("cga-make-pdf").addEventListener("click", async () => {
+    if (working) return;
+
+    if (!images.length) {
+      status("cga-img-status", "Please upload at least one image.", true);
+      return;
+    }
+
+    if (!window.PDFLib) {
+      status("cga-img-status", "PDF library failed to load. Refresh the page.", true);
+      return;
+    }
+
+    working = true;
+    const btn = $("cga-make-pdf");
+    btn.disabled = true;
+    btn.textContent = "Creating PDF...";
+
+    try {
+      const { PDFDocument } = PDFLib;
+      const pdf = await PDFDocument.create();
+
+      const pageSize = $("cga-page-size").value;
+      const orientation = root.querySelector(
+        'input[name="cga-orientation"]:checked'
+      ).value;
+
+      const quality = Number($("cga-jpg-quality").value) / 100;
+
+      const sizes = {
+        a4: [595.28, 841.89],
+        a3: [841.89, 1190.55],
+        letter: [612, 792]
+      };
+
+      for (let i = 0; i < images.length; i++) {
+        const file = images[i].file;
+
+        const jpgBytes = await imageToJPEG(file, quality);
+        const embedded = await pdf.embedJpg(jpgBytes);
+
+        let width, height;
+
+        if (pageSize === "original") {
+          width = embedded.width * 0.75;
+          height = embedded.height * 0.75;
+        } else {
+          [width, height] = sizes[pageSize];
+
+          if (orientation === "landscape") {
+            [width, height] = [height, width];
+          }
+        }
+
+        const page = pdf.addPage([width, height]);
+        const margin = pageSize === "original" ? 0 : 20;
+        const availableW = width - margin * 2;
+        const availableH = height - margin * 2;
+
+        const scale = Math.min(
+          availableW / embedded.width,
+          availableH / embedded.height
+        );
+
+        const drawW = embedded.width * scale;
+        const drawH = embedded.height * scale;
+
+        page.drawImage(embedded, {
+          x: (width - drawW) / 2,
+          y: (height - drawH) / 2,
+          width: drawW,
+          height: drawH
+        });
+
+        setProgress("cga-img", Math.round((i + 1) / images.length * 100));
+        status("cga-img-status", "Processing image " + (i + 1) + " of " + images.length);
+      }
+
+      const bytes = await pdf.save();
+      const blob = new Blob([bytes], {type: "application/pdf"});
+
+      downloadBlob(blob, "CGA-Converted-Images.pdf");
+      status("cga-img-status", "✓ PDF created successfully! Download started.");
+
+    } catch (error) {
+      console.error(error);
+      status("cga-img-status", "Conversion failed: " + error.message, true);
+    } finally {
+      working = false;
+      btn.disabled = false;
+      btn.textContent = "⇩ Convert to PDF";
+      setTimeout(() => clearProgress("cga-img"), 1800);
+    }
+  });
+
+  // PDF upload
+
+  const pdfInput = $("cga-pdf-input");
+  const pdfDrop = $("cga-pdf-drop");
+
+  pdfInput.addEventListener("change", e => {
+    choosePDF(e.target.files[0]);
+    e.target.value = "";
+  });
+
+  pdfDrop.addEventListener("dragover", e => {
+    e.preventDefault();
+    pdfDrop.classList.add("dragover");
+  });
+
+  pdfDrop.addEventListener("dragleave", () => {
+    pdfDrop.classList.remove("dragover");
+  });
+
+  pdfDrop.addEventListener("drop", e => {
+    e.preventDefault();
+    pdfDrop.classList.remove("dragover");
+    choosePDF(e.dataTransfer.files[0]);
+  });
+
+  function choosePDF(file) {
+    if (!file) return;
+
+    if (file.type !== "application/pdf" &&
+        !file.name.toLowerCase().endsWith(".pdf")) {
+      status("cga-pdf-status", "Please select a valid PDF file.", true);
+      return;
+    }
+
+    if (file.size > 100 * 1024 * 1024) {
+      status("cga-pdf-status", "PDF is too large. Maximum size is 100 MB.", true);
+      return;
+    }
+
+    selectedPDF = file;
+    convertedImages.forEach(item => URL.revokeObjectURL(item.url));
+    convertedImages = [];
+    $("cga-pdf-results").innerHTML = "";
+    $("cga-download-all").style.display = "none";
+
+    const list = $("cga-pdf-list");
+    list.innerHTML = "";
+
+    const row = document.createElement("div");
+    row.className = "cga-item";
+
+    const icon = document.createElement("div");
+    icon.textContent = "📄";
+    icon.style.fontSize = "32px";
+
+    const info = document.createElement("div");
+    info.className = "cga-item-info";
+
+    const name = document.createElement("strong");
+    name.textContent = file.name;
+
+    const size = document.createElement("span");
+    size.textContent = formatSize(file.size);
+
+    info.append(name, size);
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove";
+    remove.textContent = "✕";
+    remove.addEventListener("click", () => {
+      selectedPDF = null;
+      list.innerHTML = "";
+      status("cga-pdf-status", "PDF removed.");
+    });
+
+    row.append(icon, info, remove);
+    list.appendChild(row);
+
+    status("cga-pdf-status", "PDF selected successfully.");
+  }
+
+  // PDF to JPG
+
+  $("cga-make-jpg").addEventListener("click", async () => {
+    if (working) return;
+
+    if (!selectedPDF) {
+      status("cga-pdf-status", "Please upload a PDF file first.", true);
+      return;
+    }
+
+    if (!window.pdfjsLib || !window.JSZip) {
+      status("cga-pdf-status", "Required libraries failed to load. Refresh the page.", true);
+      return;
+    }
+
+    working = true;
+    const btn = $("cga-make-jpg");
+    btn.disabled = true;
+    btn.textContent = "Converting PDF...";
+
+    convertedImages.forEach(item => URL.revokeObjectURL(item.url));
+    convertedImages = [];
+    $("cga-pdf-results").innerHTML = "";
+    $("cga-download-all").style.display = "none";
+
+    try {
+      const buffer = await selectedPDF.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({
+        data: new Uint8Array(buffer)
+      }).promise;
+
+      const format = $("cga-output-format").value;
+      const quality = Number($("cga-pdf-quality").value) / 100;
+      const scale = Number($("cga-render-scale").value);
+      const mime = format === "png" ? "image/png" : "image/jpeg";
+      const total = pdf.numPages;
+
+      if (total > 300) {
+        throw new Error("This tool currently supports up to 300 pages per conversion.");
+      }
+
+      for (let pageNum = 1; pageNum <= total; pageNum++) {
+        const page = await pdf.getPage(pageNum);
+        const viewport = page.getViewport({scale});
+
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d", {alpha: false});
+
+        canvas.width = Math.ceil(viewport.width);
+        canvas.height = Math.ceil(viewport.height);
+
+        await page.render({
+          canvasContext: ctx,
+          viewport,
+          background: "#ffffff"
+        }).promise;
+
+        const blob = await new Promise(resolve =>
+          canvas.toBlob(resolve, mime, quality)
+        );
+
+        if (!blob) throw new Error("Could not export page " + pageNum);
+
+        const filename = safeName(selectedPDF.name) +
+          "-page-" + String(pageNum).padStart(3, "0") + "." + format;
+
+        const url = URL.createObjectURL(blob);
+
+        convertedImages.push({blob, url, filename});
+
+        setProgress("cga-pdf", Math.round(pageNum / total * 100));
+        status("cga-pdf-status", "Converting page " + pageNum + " of " + total);
+
+        // Show results progressively
+        addResult(blob, url, filename);
+        canvas.width = 0;
+        canvas.height = 0;
+      }
+
+      status("cga-pdf-status", "✓ Successfully converted " + total + " page(s)!");
+      $("cga-download-all").style.display = "block";
+
+    } catch (error) {
+      console.error(error);
+      status("cga-pdf-status", "Conversion failed: " + error.message, true);
+    } finally {
+      working = false;
+      btn.disabled = false;
+      btn.textContent = "⇩ Convert to JPG";
+      setTimeout(() => clearProgress("cga-pdf"), 1800);
+    }
+  });
+
+  function addResult(blob, url, filename) {
+    const box = document.createElement("div");
+    box.className = "cga-result";
+
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = filename;
+    img.loading = "lazy";
+
+    const label = document.createElement("p");
+    label.textContent = filename;
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.textContent = "↓ Download";
+
+    box.append(img, label, link);
+    $("cga-pdf-results").appendChild(box);
+  }
+
+  // Download all as ZIP
+
+  $("cga-download-all").addEventListener("click", async () => {
+    if (!convertedImages.length || !window.JSZip) return;
+
+    const btn = $("cga-download-all");
+    btn.disabled = true;
+    btn.textContent = "Preparing ZIP...";
+
+    try {
+      const zip = new JSZip();
+
+      convertedImages.forEach(item => {
+        zip.file(item.filename, item.blob);
+      });
+
+      const blob = await zip.generateAsync({type: "blob"});
+      downloadBlob(blob, "CGA-PDF-to-Images.zip");
+
+      status("cga-pdf-status", "✓ ZIP download started.");
+    } catch (error) {
+      status("cga-pdf-status", "ZIP failed: " + error.message, true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "↓ Download All Images (ZIP)";
+    }
+  });
+
+})();
+</script>
